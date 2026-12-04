@@ -1,0 +1,10 @@
+# Equivalent to `pip install -e .` -- use whichever you prefer.
+torch>=1.9.0
+librosa>=0.9.0
+huggingface-hub>=0.16.0
+numpy>=1.21.0
+safetensors>=0.3.0
+audioread
+matplotlib
+piano-transcription-inference @ git+https://github.com/xavriley/piano_transcription_inference.git
+gtrsnipe @ git+https://github.com/scottvr/gtrsnipe.git

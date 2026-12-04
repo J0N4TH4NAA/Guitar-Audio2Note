@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guitar-audio-to-tab"
+version = "0.1.0"
+description = "Guitar audio -> MIDI (hf_midi_transcription) -> ASCII tab (gtrsnipe)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=1.9.0",
+    "librosa>=0.9.0",
+    "huggingface-hub>=0.16.0",
+    "numpy>=1.21.0",
+    "safetensors>=0.3.0",
+    "matplotlib",  # labels.pdf rendering (also a dependency of piano-transcription-inference)
+    "audioread",  # piano-transcription-inference imports it; librosa 1.0 no longer installs it
+    "piano-transcription-inference @ git+https://github.com/xavriley/piano_transcription_inference.git",
+    "gtrsnipe @ git+https://github.com/scottvr/gtrsnipe.git",
+]
+
+[project.optional-dependencies]
+# Only for --separate (isolating the guitar from a full band mix). Pulls in more of torch.
+separation = ["demucs"]
+
+[project.scripts]
+guitar2tab = "guitar2tab.cli:main"
+midi_transcription = "hf_midi_transcription.cli:main"
+
+[tool.setuptools]
+packages = ["hf_midi_transcription", "guitar2tab"]
+
+[tool.setuptools.package-data]
+hf_midi_transcription = ["instruments.json"]

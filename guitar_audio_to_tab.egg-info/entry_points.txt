@@ -1,0 +1,3 @@
+[console_scripts]
+guitar2tab = guitar2tab.cli:main
+midi_transcription = hf_midi_transcription.cli:main
