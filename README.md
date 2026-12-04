@@ -50,6 +50,14 @@ The first run downloads the model weights (~95 MB) into the Hugging Face cache. 
 
 Run `gtrsnipe --help` for its full option list (tunings, `--capo`, `--transpose`, `--tab-rhythm`, `--name-chords`, `--refinger`, and more).
 
+## Note
+When running, please check the bpm and the offsets as well as other metrices for displaying the tabs or the labels.
+For example, by using the song "Attention" (Easy version) by Charlie Puth:
+guitar2tab run audio.mp3 -o my_guitar.tab --bpm 85 --device cpu --labels-dir my_labels \
+  --title "Attention (Easy Version) - Charlie Puth" --offset 2.9 \
+  --sections "1:Intro,5:Verse 1,13:Pre-Chorus,21:Chorus,29:Verse 2,37:Pre-Chorus,45:Chorus,53:Post-Chorus,61:Pre-Chorus,70:Chorus,78:Outro" \
+  -- --capo 1 --first-note-is-downbeat --shape-names --prefer-open --max-fret 8
+
 ## Accuracy: what is and isn't true
 
 **Read this before expecting a copy of the original tab.**
